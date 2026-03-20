@@ -4,7 +4,7 @@ import { useState } from "react";
 import {v4 as uuid} from "uuid";
 
 export default function TodoList() {
-    const [todos, setTodos] = useState([{task :"sample-task", id:uuid()}]);
+    const [todos, setTodos] = useState([{task :"sample-task", id:uuid(),isDone:false}]);
 
     const [newTodo,setNewTodo]=useState("");
     
@@ -12,7 +12,7 @@ export default function TodoList() {
         console.log("addNewTask called");
         // setTodos([...todos,{task:newTodo,id:uuid()}]);
         setTodos((prevTodos)=>{
-            return [...prevTodos,{task:newTodo,id:uuid()}];
+            return [...prevTodos,{task:newTodo,id:uuid(),isDone:false}];
         });
         // empty string will the add
         setNewTodo("");
@@ -56,6 +56,17 @@ export default function TodoList() {
     });
 };
 
+let marksAsDone=(id)=>{
+    setTodos((prevTodos)=>{
+        return prevTodos.map((todo)=>{
+            if(todo.id===id){
+                return {...todo,isDone:true};
+            }
+            return todo;
+        });
+    });
+};
+
 
 return (
     <div>
@@ -70,10 +81,11 @@ return (
        <ul>
   {todos.map((todo) => (
     <li key={todo.id}>
-       <span> {todo.task} </span> 
+       <span style={todo.isDone ? { textDecoration:"line-through"}: {}}> {todo.task} </span> 
        <button onClick={()=>deleteTodo(todo.id)}>Delete</button>
 
        <button onClick={()=>upperCaseOne(todo.id)}>UpperCase</button>
+       <button onClick={()=>marksAsDone(todo.id)}>Mark as Done</button>
 
         </li>
   ))}

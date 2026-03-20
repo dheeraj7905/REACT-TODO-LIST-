@@ -7,6 +7,8 @@ function LudoBoard() {
         green:0
     });
     // let[count, setCount]=useState(0);
+
+    // yah array is used to keep track of the moves made by each player. Initially, it contains a single string "no movies yet". Whenever a player makes a move, we can update this array to include a new entry indicating which player moved. This allows us to maintain a history of moves that can be displayed to the user or used for other purposes in the application.
     let[arr,setArr]=useState(["no movies yet"]);
 
     // let updateBlue=()=>{
@@ -16,12 +18,26 @@ function LudoBoard() {
     // };
 
     let updateBlue = () => {
-//   
+//  why are used the spread operator here? because we want to update only the blue property of the moves object, and we want to keep the other properties unchanged. The spread operator allows us to create a new object that contains all the existing properties of the moves object, and then we can override the blue property with the new value. This way, we can ensure that we are not mutating the original moves object directly, which is important for maintaining state immutability in React.
+
         setMoves(prevMoves => ({ ...prevMoves, blue: prevMoves.blue + 1 }));
     
 //   arr.push("Blue moved");
-        setArr([...arr]);
+        setArr([...arr,"Blue moved"]);
+        console.log(arr);
     
+};
+
+let updateRed = () => {
+    setMoves(prev => ({ ...prev, red: prev.red + 1 }));
+};
+
+let updateYellow = () => {
+    setMoves(prev => ({ ...prev, yellow: prev.yellow + 1 }));
+};
+
+let updateGreen = () => {
+    setMoves(prev => ({ ...prev, green: prev.green + 1 }));
 };
 
     return (  
@@ -31,12 +47,18 @@ function LudoBoard() {
                 
                 <p>blue moves={moves.blue}</p>
                 <button style={{margin: '5px',background: 'blue'}} onClick={updateBlue}>+1</button>
+
+
                 <p>red moves={moves.red}</p>
                 <button style={{margin: '5px',background: 'red'}} onClick={updateRed}>+1</button>
+
+
                 <p>yellow moves={moves.yellow}</p>
                 <button style={{margin: '5px',background: 'yellow'}} onClick={updateYellow}>+1</button>
+
+                
                 <p>green moves={moves.green}</p>
-                <button style={{margin: '5px',background: 'green'}}>+1</button>
+                <button style={{margin: '5px',background: 'green'}} onClick={updateGreen}>+1</button>
 
             </div>
         </div>  

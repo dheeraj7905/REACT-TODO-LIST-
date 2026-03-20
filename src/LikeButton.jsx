@@ -3,8 +3,10 @@ import { useState } from "react";
 function LikeButton() {
   // is component hum ander likhe state use karenge
 const [isLiked, setIsLiked] = useState(false);
+const [count, setCount] = useState(0);
     let toggleLike = () => {
         setIsLiked(!isLiked);
+        setCount(count + 1);
         console.log("liked");
     };
     let style={
@@ -14,6 +16,7 @@ const [isLiked, setIsLiked] = useState(false);
     };
     return (
         <>
+        <p>Count: {count}</p>
       <p onClick={toggleLike} >
         {isLiked ? (
           <i class="fa-solid fa-heart" style={style}></i>

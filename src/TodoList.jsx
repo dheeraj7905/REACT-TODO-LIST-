@@ -1,16 +1,21 @@
+// why used the usestate now in this >
+
 import { useState } from "react";
 import {v4 as uuid} from "uuid";
 
 export default function TodoList() {
     const [todos, setTodos] = useState([{task :"sample-task", id:uuid()}]);
+
     const [newTodo,setNewTodo]=useState("");
+    
      let addNewTask=()=>{
         console.log("addNewTask called");
         // setTodos([...todos,{task:newTodo,id:uuid()}]);
         setTodos((prevTodos)=>{
             return [...prevTodos,{task:newTodo,id:uuid()}];
         });
-        setNewTodo(" ");
+        // empty string will the add
+        setNewTodo("");
     //   const [moves, setMoves] = useState({
     //     blue: 0,
     //     red: 0,
@@ -25,9 +30,32 @@ export default function TodoList() {
      };
      let deleteTodo=(id)=>{
         setTodos((prevTodos)=>{
-            return prevTodos.filter((todo)=>todo.id!==id);
+            return prevTodos.filter((todo)=>todo.id!=id);
         });
     };
+    // yah pure element ko update kar dega
+    let upperCaseAll=()=>{
+        setTodos( (prevTodos)=>{
+            return prevTodos.map((todo)=>{
+                return {...todo,task:todo.task.toUpperCase()};
+            });
+        });
+    };
+    
+
+    // yah sirf task ko update karega
+    let upperCaseOne = (id) => {
+    setTodos((prevTodos) => {
+        return prevTodos.map((todo) => {
+            if (todo.id === id) {
+                return { ...todo, task: todo.task.toUpperCase() };
+            } else {
+                return todo;
+            }
+        });
+    });
+};
+
 
 return (
     <div>
@@ -44,9 +72,13 @@ return (
     <li key={todo.id}>
        <span> {todo.task} </span> 
        <button onClick={()=>deleteTodo(todo.id)}>Delete</button>
+
+       <button onClick={()=>upperCaseOne(todo.id)}>UpperCase</button>
+
         </li>
   ))}
 </ul>
+<button onClick={upperCaseAll}>UpperCase All</button>
 
         
         
